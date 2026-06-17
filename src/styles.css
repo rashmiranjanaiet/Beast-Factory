@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #050505;
+  --orange: #ff9800;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background:
+    linear-gradient(rgba(255, 152, 0, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 152, 0, 0.04) 1px, transparent 1px),
+    #050505;
+  background-size: 54px 54px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--orange);
+  color: #050505;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #050505;
+  animation: loader-out 0.75s ease 1.35s forwards;
+}
+
+.loader::before {
+  content: "";
+  position: absolute;
+  width: min(62vw, 440px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 152, 0, 0.28), transparent 64%);
+  filter: blur(16px);
+  animation: pulse 1.1s ease-in-out infinite alternate;
+}
+
+.loader img {
+  position: relative;
+  width: min(250px, 58vw);
+  filter: drop-shadow(0 0 28px rgba(255, 152, 0, 0.7));
+}
+
+.section {
+  position: relative;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+}
+
+.section-title {
+  max-width: 840px;
+  font-size: clamp(2.25rem, 5vw, 5.6rem);
+  font-weight: 950;
+  line-height: 0.96;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #ffb13b;
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 2.4rem;
+  height: 0.12rem;
+  border-radius: 999px;
+  background: var(--orange);
+  box-shadow: 0 0 22px rgba(255, 152, 0, 0.8);
+}
+
+.glass-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035)),
+    rgba(8, 8, 8, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 80px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(18px);
+}
+
+.facility-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 390px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 1.5rem;
+  background: #0b0b0b;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+}
+
+.facility-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 1.2rem 1.2rem 1.2rem;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--orange);
+  box-shadow: 0 0 30px rgba(255, 152, 0, 0.86);
+  transform: scaleX(0.2);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.facility-card:hover::after {
+  transform: scaleX(1);
+}
+
+.image-label {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.7);
+  border: 1px solid rgba(255, 152, 0, 0.44);
+  padding: 0.42rem 0.75rem;
+  color: #ffb13b;
+  font-size: 0.72rem;
+  font-weight: 950;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
+.icon-button {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.icon-button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 152, 0, 0.65);
+  background: rgba(255, 152, 0, 0.16);
+  color: var(--orange);
+  box-shadow: 0 0 26px rgba(255, 152, 0, 0.22);
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.055);
+  padding: 1rem;
+  color: rgba(255, 255, 255, 0.76);
+  line-height: 1.6;
+  backdrop-filter: blur(12px);
+}
+
+.field {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.field span {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.34);
+  color: white;
+  outline: none;
+  padding: 1rem;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: rgba(255, 152, 0, 0.78);
+  background: rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.1);
+}
+
+.fixed-action {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 45;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fixed-action a {
+  display: grid;
+  width: 3.35rem;
+  height: 3.35rem;
+  place-items: center;
+  border: 1px solid rgba(255, 152, 0, 0.58);
+  border-radius: 999px;
+  background: rgba(255, 152, 0, 0.17);
+  color: #ffb13b;
+  box-shadow: 0 0 28px rgba(255, 152, 0, 0.26);
+  backdrop-filter: blur(16px);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.fixed-action a:hover {
+  transform: translateY(-4px) scale(1.04);
+  background: var(--orange);
+  color: #050505;
+}
+
+.reveal {
+  visibility: hidden;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.84);
+    opacity: 0.58;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+
+  .facility-card {
+    min-height: 340px;
+  }
+
+  .contact-row {
+    align-items: flex-start;
+  }
+
+  .fixed-action {
+    bottom: 0.8rem;
+    right: 0.8rem;
+  }
+}
